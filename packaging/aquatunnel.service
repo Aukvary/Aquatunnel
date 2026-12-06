@@ -1,0 +1,14 @@
+[Unit]
+Description=Aquatunnel PipeWire mixer daemon
+Wants=pipewire.service wireplumber.service
+After=pipewire.service wireplumber.service
+
+[Service]
+Type=exec
+Environment=XDG_RUNTIME_DIR=%t
+ExecStart=/usr/bin/aquatunnel-daemon
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=default.target

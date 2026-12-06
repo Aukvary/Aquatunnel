@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Aquatunnel
+Comment=Mix microphones and route playback through PipeWire
+Exec=aquatunnel-gui
+TryExec=aquatunnel-gui
+Icon=audio-card
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;
+Keywords=Audio;Mixer;Microphone;PipeWire;

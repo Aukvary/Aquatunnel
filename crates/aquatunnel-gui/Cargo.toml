@@ -1,0 +1,13 @@
+[package]
+name = "aquatunnel-gui"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+aquatunnel-protocol = { path = "../aquatunnel-protocol" }
+iced = { version = "0.14.0", default-features = false, features = ["wayland", "tiny-skia", "thread-pool"] }
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+toml = "1"

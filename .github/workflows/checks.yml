@@ -1,0 +1,17 @@
+name: Checks
+
+on: [push, pull_request]
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libpipewire-0.3-dev libclang-dev pkg-config desktop-file-utils
+      - run: bash -n PKGBUILD && bash -n install.sh && desktop-file-validate packaging/aquatunnel.desktop
+      - run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+      - run: cargo +stable fmt --all -- --check
+      - run: cargo +stable clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo +stable build --locked --workspace
+      - run: AQUATUNNEL_REQUIRE_SOCKET_TEST=1 cargo +stable test --locked --workspace
+      - run: bash experiments/dsp/check-allocations.sh

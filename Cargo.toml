@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/aquatunnel-daemon", "crates/aquatunnel-protocol", "crates/aquatunnel-gui"]
+resolver = "3"
